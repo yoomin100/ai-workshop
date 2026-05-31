@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A webcam-based interactive gesture typography experiment with thermal neon writing, erasing, and dual-hand energy bridges."
+    />
+    <title>Palm Field</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="experience" aria-label="Palm Field gesture art experience">
+      <video id="camera" class="camera-feed" playsinline muted></video>
+      <canvas id="stage" aria-label="Interactive hand gesture canvas"></canvas>
+
+      <div class="grain" aria-hidden="true"></div>
+
+      <header class="topbar" aria-label="Experience controls">
+        <a class="brand" href="./" aria-label="Palm Field home">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>Palm Field</span>
+        </a>
+
+        <div class="controls">
+          <button class="icon-button" id="resetButton" type="button" aria-label="Clear generated strokes" title="Clear">
+            <span aria-hidden="true">⌫</span>
+          </button>
+          <button class="icon-button" id="fullscreenButton" type="button" aria-label="Enter fullscreen" title="Fullscreen">
+            <span aria-hidden="true">⛶</span>
+          </button>
+          <button class="start-button" id="startButton" type="button">Start Camera</button>
+        </div>
+      </header>
+
+      <section class="prompt" aria-live="polite">
+        <p class="kicker">Thermal Gesture Typography</p>
+        <h1 id="statusTitle">Raise your hand</h1>
+        <p id="statusText">One finger writes, two erase, three pulse hearts, two hands create a bridge.</p>
+      </section>
+
+      <aside class="readout" aria-label="Gesture status">
+        <span id="gestureState">idle</span>
+        <span id="objectCount">0 strokes / 0 fragments / 0 hearts</span>
+      </aside>
+    </main>
+
+    <script type="module" src="script.js"></script>
+  </body>
+</html>
